@@ -12,6 +12,9 @@ class MealDetailsScreen extends ConsumerWidget {
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
+    final favoriteMeals = ref.watch(favoriteMealsProvider);
+    final isFavorite = favoriteMeals.contains(meal);
+
     //We need ref in ConsumerWidget
     return Scaffold(
       appBar: AppBar(
@@ -28,7 +31,7 @@ class MealDetailsScreen extends ConsumerWidget {
                         ? 'Meal added as a favorite'
                         : 'Meal removed')));
               },
-              icon: const Icon(Icons.star))
+              icon: Icon(isFavorite ? Icons.star : Icons.star_border))
         ],
       ),
       body: SingleChildScrollView(
