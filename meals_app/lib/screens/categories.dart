@@ -6,11 +6,9 @@ import 'meals.dart';
 import '../models/category.dart';
 
 class CategoriesScreen extends StatefulWidget {
-  const CategoriesScreen(
-      {Key? key, required this.onToggleFavorites, required this.availableMeals})
+  const CategoriesScreen({Key? key, required this.availableMeals})
       : super(key: key);
 
-  final void Function(Meal meal) onToggleFavorites;
   final List<Meal> availableMeals;
 
   @override
@@ -46,11 +44,8 @@ class _CategoriesScreenState extends State<CategoriesScreen>
     // Navigator.push(context, route)
     Navigator.of(context).push(
       MaterialPageRoute(
-          builder: (ctx) => MealsScreen(
-                title: 'Some title',
-                meals: filteredMeals,
-                onToggleFavorites: widget.onToggleFavorites,
-              )),
+          builder: (ctx) =>
+              MealsScreen(title: 'Some title', meals: filteredMeals)),
     );
   }
 
