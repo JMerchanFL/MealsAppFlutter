@@ -31,12 +31,16 @@ class MealItem extends StatelessWidget {
       child: InkWell(
         onTap: onSelectedMeal,
         child: Stack(children: [
-          FadeInImage(
-            placeholder: MemoryImage(kTransparentImage),
-            image: NetworkImage(meal.imageUrl),
-            fit: BoxFit.fill,
-            height: 200,
-            width: double.infinity,
+          //Animate widget across multiple screens
+          Hero(
+            tag: meal.id,
+            child: FadeInImage(
+              placeholder: MemoryImage(kTransparentImage),
+              image: NetworkImage(meal.imageUrl),
+              fit: BoxFit.fill,
+              height: 200,
+              width: double.infinity,
+            ),
           ),
           Positioned(
             bottom: 0,
